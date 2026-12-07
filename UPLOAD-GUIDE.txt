@@ -1,0 +1,24 @@
+Yuan Portfolio — Complete GitHub Pages Package
+
+This package is structured for the repository: 1709998514-dot/yuan-portfolio
+
+IMPORTANT PATH RULES
+1. Copy the CONTENTS of this project folder into the repository root (not the outer ZIP folder).
+2. src/App.tsx is the complete 350-line file; do not paste only part of it into GitHub's web editor.
+3. Public image files are placed directly inside public/ (for example public/website-home.png). Do NOT create public/images/.
+4. Keep public/videos/portfolio-hero-reel.mp4 and public/resources/ intact.
+5. vite.config.ts is configured with base: /yuan-portfolio/ for GitHub Pages.
+
+Expected repository structure:
+  index.html
+  package.json
+  package-lock.json
+  vite.config.ts
+  src/App.tsx
+  src/main.tsx
+  src/style.css
+  public/website-home.png, ... (image files directly here)
+  public/videos/portfolio-hero-reel.mp4
+  public/resources/*.pptx and *.xlsx
+
+The public-assets-only ZIP is for updating just the public/ folder. The complete-project ZIP contains the source code and all assets.
