@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>B2B 与 B2C 学习手册</title>
+<style>
+  @page {
+    size: A4;
+    margin: 18mm 16mm 18mm 16mm;
+    @bottom-center {
+      content: "B2B & B2C 学习手册 · 雅情";
+      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 9pt;
+      color: #888;
+    }
+    @bottom-right {
+      content: "第 " counter(page) " 页 / 共 " counter(pages) " 页";
+      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 9pt;
+      color: #888;
+    }
+  }
+  @page :first {
+    margin: 0;
+    @bottom-center { content: ""; }
+    @bottom-right { content: ""; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: #1f2937;
+    line-height: 1.7;
+    font-size: 11pt;
+  }
+
+  /* 封面 */
+  .cover {
+    width: 210mm;
+    height: 297mm;
+    background: linear-gradient(135deg, #0c447c 0%, #185fa5 100%);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 30mm 24mm;
+    page-break-after: always;
+  }
+  .cover .label {
+    font-size: 11pt;
+    letter-spacing: 4px;
+    color: #b5d4f4;
+    margin-bottom: 12mm;
+    font-weight: 500;
+  }
+  .cover h1 {
+    font-size: 42pt;
+    font-weight: 500;
+    line-height: 1.2;
+    margin-bottom: 8mm;
+    color: #fff;
+  }
+  .cover .subtitle {
+    font-size: 16pt;
+    color: #e6f1fb;
+    margin-bottom: 4mm;
+    font-weight: 400;
+  }
+  .cover .desc {
+    font-size: 12pt;
+    color: #b5d4f4;
+    line-height: 1.8;
+    max-width: 130mm;
+    margin-bottom: 24mm;
+  }
+  .cover .meta {
+    margin-top: auto;
+    border-top: 0.5pt solid #378add;
+    padding-top: 6mm;
+    width: 100%;
+  }
+  .cover .meta-row {
+    display: flex;
+    justify-content: space-between;
+    color: #b5d4f4;
+    font-size: 11pt;
+  }
+  .cover .meta-row strong {
+    color: #fff;
+    font-weight: 500;
+  }
+
+  /* 内页容器 */
+  .page {
+    page-break-after: always;
+  }
+  .page:last-child {
+    page-break-after: avoid;
+  }
+
+  /* 页眉 */
+  .section-head {
+    border-left: 4pt solid #185fa5;
+    padding: 2pt 0 2pt 12pt;
+    margin-bottom: 8mm;
+  }
+  .section-head .num {
+    font-size: 10pt;
+    color: #378add;
+    letter-spacing: 2px;
+    font-weight: 500;
+  }
+  .section-head h2 {
+    font-size: 22pt;
+    font-weight: 500;
+    color: #0c447c;
+    margin-top: 2pt;
+  }
+  .section-head .lead {
+    font-size: 11pt;
+    color: #555;
+    margin-top: 3pt;
+  }
+
+  /* 引言 */
+  .intro {
+    background: #f5f9fd;
+    border-radius: 6pt;
+    padding: 6mm 7mm;
+    margin-bottom: 8mm;
+    border-left: 3pt solid #378add;
+    font-size: 11pt;
+    color: #333;
+  }
+  .intro strong { color: #0c447c; }
+
+  /* 章节标题 */
+  h3 {
+    font-size: 14pt;
+    color: #0c447c;
+    margin: 6mm 0 3mm 0;
+    font-weight: 500;
+    border-bottom: 0.5pt solid #d6e4f4;
+    padding-bottom: 2pt;
+  }
+
+  /* 对比卡 */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5mm;
+    margin-bottom: 6mm;
+  }
+  .card {
+    border: 0.5pt solid #d6e4f4;
+    border-radius: 6pt;
+    padding: 5mm 6mm;
+    background: #fff;
+  }
+  .card.b2b { border-top: 3pt solid #534ab7; }
+  .card.b2c { border-top: 3pt solid #185fa5; }
+  .card .tag {
+    display: inline-block;
+    font-size: 9pt;
+    padding: 1pt 6pt;
+    border-radius: 3pt;
+    margin-bottom: 3pt;
+    font-weight: 500;
+  }
+  .card.b2b .tag { background: #eeedfe; color: #534ab7; }
+  .card.b2c .tag { background: #e6f1fb; color: #185fa5; }
+  .card h4 {
+    font-size: 15pt;
+    color: #0c447c;
+    margin-bottom: 2pt;
+    font-weight: 500;
+  }
+  .card .full {
+    font-size: 10pt;
+    color: #888;
+    margin-bottom: 4pt;
+  }
+  .card ul {
+    list-style: none;
+    padding: 0;
+  }
+  .card li {
+    padding: 2pt 0;
+    font-size: 10.5pt;
+    color: #333;
+    border-bottom: 0.3pt dotted #d6e4f4;
+  }
+  .card li:last-child { border-bottom: none; }
+  .card li b { color: #0c447c; }
+
+  /* 维度表 */
+  table.matrix {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 5mm;
+    font-size: 10pt;
+  }
+  table.matrix th {
+    background: #0c447c;
+    color: #fff;
+    padding: 4pt 6pt;
+    text-align: left;
+    font-weight: 500;
+    font-size: 10.5pt;
+  }
+  table.matrix th:first-child { width: 18%; }
+  table.matrix th:nth-child(2) { background: #3c3489; }
+  table.matrix th:nth-child(3) { background: #185fa5; }
+  table.matrix td {
+    padding: 4pt 6pt;
+    border-bottom: 0.3pt solid #d6e4f4;
+    vertical-align: top;
+  }
+  table.matrix td:first-child {
+    font-weight: 500;
+    color: #0c447c;
+    background: #f5f9fd;
+  }
+  table.matrix tr:nth-child(even) td { background: #fafcfe; }
+  table.matrix tr:nth-child(even) td:first-child { background: #eef4fa; }
+
+  /* 案例网格 */
+  .cases {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3mm;
+    margin-bottom: 6mm;
+  }
+  .case {
+    border: 0.5pt solid #d6e4f4;
+    border-radius: 4pt;
+    padding: 4mm;
+    text-align: center;
+    background: #fff;
+  }
+  .case .name {
+    font-size: 11pt;
+    font-weight: 500;
+    color: #0c447c;
+    margin-bottom: 2pt;
+  }
+  .case .role {
+    font-size: 9pt;
+    color: #888;
+    margin-bottom: 2pt;
+  }
+  .case .scene {
+    font-size: 9pt;
+    color: #555;
+  }
+  .case.b2b { border-top: 2pt solid #534ab7; }
+  .case.b2c { border-top: 2pt solid #185fa5; }
+
+  /* 谱系图 */
+  .pedigree {
+    background: #f5f9fd;
+    border-radius: 6pt;
+    padding: 6mm;
+    margin-bottom: 5mm;
+  }
+  .pedigree .row {
+    display: flex;
+    gap: 4mm;
+    margin-bottom: 4mm;
+    justify-content: center;
+  }
+  .pedigree .row:last-child { margin-bottom: 0; }
+  .pedigree .node {
+    background: #fff;
+    border: 0.5pt solid #d6e4f4;
+    border-radius: 4pt;
+    padding: 3mm 4mm;
+    text-align: center;
+    min-width: 32mm;
+  }
+  .pedigree .node.core { background: #0c447c; color: #fff; border-color: #0c447c; }
+  .pedigree .node.bridge { background: #378add; color: #fff; border-color: #378add; }
+  .pedigree .node .code {
+    font-size: 12pt;
+    font-weight: 500;
+    margin-bottom: 1pt;
+  }
+  .pedigree .node .desc {
+    font-size: 9pt;
+    opacity: 0.85;
+  }
+  .pedigree .arrow {
+    align-self: center;
+    color: #378add;
+    font-size: 14pt;
+  }
+
+  /* 总结卡 */
+  .summary {
+    background: linear-gradient(135deg, #0c447c 0%, #185fa5 100%);
+    color: #fff;
+    border-radius: 6pt;
+    padding: 7mm 8mm;
+    margin: 4mm 0;
+  }
+  .summary h3 {
+    color: #fff;
+    border-bottom: 0.5pt solid #378add;
+    margin-top: 0;
+  }
+  .summary p, .summary li { color: #e6f1fb; }
+  .summary strong { color: #fff; }
+
+  /* 5 行指标卡 */
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 3mm;
+    margin: 4mm 0;
+  }
+  .kpi {
+    background: #f5f9fd;
+    border-radius: 4pt;
+    padding: 4mm 3mm;
+    text-align: center;
+    border: 0.5pt solid #d6e4f4;
+  }
+  .kpi .label { font-size: 9pt; color: #555; margin-bottom: 2pt; }
+  .kpi .b2b-val { font-size: 11pt; color: #534ab7; font-weight: 500; }
+  .kpi .b2c-val { font-size: 11pt; color: #185fa5; font-weight: 500; }
+
+  /* 提示框 */
+  .tip {
+    background: #fffbe6;
+    border: 0.5pt solid #fac775;
+    border-left: 3pt solid #ba7517;
+    border-radius: 4pt;
+    padding: 4mm 5mm;
+    margin: 4mm 0;
+    font-size: 10.5pt;
+    color: #5c3d0c;
+  }
+  .tip b { color: #854f0b; }
+
+  /* 路径建议 */
+  .paths {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4mm;
+    margin: 4mm 0;
+  }
+  .path {
+    border: 0.5pt solid #d6e4f4;
+    border-radius: 6pt;
+    padding: 5mm;
+    background: #fff;
+  }
+  .path h4 {
+    color: #0c447c;
+    font-size: 12pt;
+    font-weight: 500;
+    margin-bottom: 3pt;
+    border-bottom: 0.5pt solid #d6e4f4;
+    padding-bottom: 2pt;
+  }
+  .path .items { font-size: 10pt; color: #444; line-height: 1.7; }
+
+  .spacer-sm { height: 3mm; }
+  .spacer-md { height: 6mm; }
+
+  ul.list { padding-left: 5mm; }
+  ul.list li { padding: 1.5pt 0; }
+</style>
+</head>
+<body>
+
+<!-- ============ 封面 ============ -->
+<section class="cover">
+  <div class="label">LEARNING HANDBOOK</div>
+  <h1>B2B 与 B2C<br>学习手册</h1>
+  <div class="subtitle">商业模式的本质区别与实战对照</div>
+  <div class="desc">从客户是谁出发，系统理解两种最核心的商业模式：决策机制、营销打法、销售周期、价格策略的全面差异，并延展到 B2B2C、C2C、G2B、O2O 等衍生模型。</div>
+  <div class="meta">
+    <div class="meta-row"><span>编制人</span><strong>袁雅情</strong></div>
+    <div class="meta-row"><span>编制日期</span><strong>2026 年 9 月</strong></div>
+    <div class="meta-row"><span>适用范围</span><strong>个人学习 · 团队培训</strong></div>
+  </div>
+</section>
+
+<!-- ============ 第一页 · 核心概念 ============ -->
+<section class="page">
+  <div class="section-head">
+    <div class="num">PART 01 · 概念入门</div>
+    <h2>核心概念：一句话定义</h2>
+    <div class="lead">抓住"客户是谁"这一根本起点，所有差异都从这里延伸</div>
+  </div>
+
+  <div class="intro">
+    商业模式的字母组合看似复杂，本质只有一个问题：<strong>"我的客户是谁？"</strong> 客户是企业就是 <strong>B2B</strong>，客户是个人就是 <strong>B2C</strong>。客户身份不同，决策机制、营销方式、销售周期全部跟着变。
+  </div>
+
+  <div class="compare-grid">
+    <div class="card b2b">
+      <span class="tag">B2B</span>
+      <h4>Business to Business</h4>
+      <div class="full">企业 → 企业</div>
+      <ul>
+        <li>卖东西给 <b>其他企业或组织</b></li>
+        <li>采购方有公司主体、对公账户</li>
+        <li>关键词：理性、专业、长期</li>
+      </ul>
+    </div>
+    <div class="card b2c">
+      <span class="tag">B2C</span>
+      <h4>Business to Consumer</h4>
+      <div class="full">企业 → 个人</div>
+      <ul>
+        <li>卖东西给 <b>个人消费者</b></li>
+        <li>为生活需求买单、即时决策</li>
+        <li>关键词：感性、冲动、即时</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>本质差异速览</h3>
+  <table class="matrix">
+    <thead>
+      <tr>
+        <th>对比项</th>
+        <th>B2B · 企业对企业</th>
+        <th>B2C · 企业对消费者</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>谁买单</td><td>企业 / 机构 / 政府</td><td>个人 / 家庭</td></tr>
+      <tr><td>谁决策</td><td>多人多角色（采购、技术、财务）</td><td>个人 + 即时情绪</td></tr>
+      <tr><td>决策周期</td><td>数周 ~ 数年（含 POC、招标）</td><td>数秒 ~ 数天</td></tr>
+      <tr><td>单笔金额</td><td>大额、低频、批量</td><td>小额、高频、零散</td></tr>
+    </tbody>
+  </table>
+
+  <div class="tip">
+    <b>记忆口诀：</b>B2B 重"关系深"——一个客户养一年；B2C 重"流量大"——一千个客户买一次。
+  </div>
+</section>
+
+<!-- ============ 第二页 · 八维度对比 ============ -->
+<section class="page">
+  <div class="section-head">
+    <div class="num">PART 02 · 系统对比</div>
+    <h2>八个维度全面对照</h2>
+    <div class="lead">从营销到关系——所有打法差异都源自这八个维度</div>
+  </div>
+
+  <table class="matrix">
+    <thead>
+      <tr>
+        <th>维度</th>
+        <th>B2B · 企业对企业</th>
+        <th>B2C · 企业对消费者</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>客户类型</td><td>企业 / 政府 / 机构</td><td>个人 / 家庭消费者</td></tr>
+      <tr><td>决策模式</td><td>多人多部门 / 委员会决策</td><td>个人独立决策</td></tr>
+      <tr><td>决策周期</td><td>数周 ~ 数年，流程长</td><td>数秒 ~ 数天，一键下单</td></tr>
+      <tr><td>订单特征</td><td>大额、低频、批量；单笔可至百万级</td><td>小额、高频、零散；单笔多在百元内</td></tr>
+      <tr><td>营销重点</td><td>理性 / 专业 / ROI；白皮书、案例、展会</td><td>感性 / 品牌 / 体验；种草、直播、短视频</td></tr>
+      <tr><td>销售渠道</td><td>直销团队、行业展会、线下拜访</td><td>电商、门店、直播、线上成交</td></tr>
+      <tr><td>价格策略</td><td>谈判、招标、定制；一客一价、量价挂钩</td><td>明码标价、统一定价；促销、优惠券</td></tr>
+      <tr><td>客户关系</td><td>长期、顾问式；客户成功 + 续费</td><td>短期、流量式；拉新 + 复购</td></tr>
+    </tbody>
+  </table>
+
+  <div class="tip">
+    <b>判断一家公司是 B2B 还是 B2C，最快的办法：</b>看它把钱花在销售员（BD）身上还是花在广告投放上。前者偏 B2B，后者偏 B2C。
+  </div>
+</section>
+
+<!-- ============ 第三页 · 典型案例 ============ -->
+<section class="page">
+  <div class="section-head">
+    <div class="num">PART 03 · 案例落地</div>
+    <h2>典型案例对照</h2>
+    <div class="lead">看一个公司，先看它"卖东西给谁"</div>
+  </div>
+
+  <h3>B2B 典型代表</h3>
+  <div class="cases">
+    <div class="case b2b"><div class="name">阿里 1688</div><div class="role">批发采购平台</div><div class="scene">工厂 ↔ 商家</div></div>
+    <div class="case b2b"><div class="name">用友 / 金蝶</div><div class="role">企业 ERP / 财务</div><div class="scene">软件订阅</div></div>
+    <div class="case b2b"><div class="name">Salesforce</div><div class="role">全球 CRM 龙头</div><div class="scene">SaaS 订阅</div></div>
+    <div class="case b2b"><div class="name">京东企业购</div><div class="role">企业办公采购</div><div class="scene">对公商城</div></div>
+  </div>
+  <p style="font-size:10pt; color:#555; margin-bottom:6mm">其他 B2B 玩家：钉钉 / 飞书（办公协同）、携程商旅、找钢网、震坤行（MRO 工业品）、美菜网（餐饮采购）</p>
+
+  <h3>B2C 典型代表</h3>
+  <div class="cases">
+    <div class="case b2c"><div class="name">淘宝 / 天猫</div><div class="role">全民电商</div><div class="scene">商家 ↔ 个人</div></div>
+    <div class="case b2c"><div class="name">京东零售</div><div class="role">3C / 家电直营</div><div class="scene">自营 + 物流</div></div>
+    <div class="case b2c"><div class="name">苹果 / 小米</div><div class="role">品牌消费电子</div><div class="scene">官网 + 门店</div></div>
+    <div class="case b2c"><div class="name">美团 / 抖音</div><div class="role">本地 + 内容电商</div><div class="scene">高频生活场景</div></div>
+  </div>
+  <p style="font-size:10pt; color:#555">其他 B2C 玩家：拼多多（下沉电商）、瑞幸（咖啡连锁）、完美日记（美妆）、喜茶 / 奈雪（新茶饮）</p>
+
+  <div class="tip">
+    <b>关键指标差异：</b>B2B 看 <b>销售线索数、续费率、ARPU</b>（每客户收入）；B2C 看 <b>流量、转化率、客单价、复购率</b>。
+  </div>
+</section>
+
+<!-- ============ 第四页 · 模式谱系 ============ -->
+<section class="page">
+  <div class="section-head">
+    <div class="num">PART 04 · 模型拓展</div>
+    <h2>商业交易模式谱系</h2>
+    <div class="lead">B2B 与 B2C 是两极，所有衍生模型都从这里延伸</div>
+  </div>
+
+  <div class="pedigree">
+    <div class="row">
+      <div class="node core"><div class="code">B2B</div><div class="desc">企业 → 企业</div></div>
+      <div class="arrow">⟷</div>
+      <div class="node core"><div class="code">B2C</div><div class="desc">企业 → 个人</div></div>
+    </div>
+    <div class="row">
+      <div class="node bridge" style="min-width:65mm"><div class="code">B2B2C</div><div class="desc">企业 → 平台 → 个人</div></div>
+    </div>
+    <div class="row" style="gap:2mm">
+      <div class="node"><div class="code">C2C</div><div class="desc">个人 ↔ 个人</div></div>
+      <div class="node"><div class="code">C2B</div><div class="desc">个人 → 企业</div></div>
+      <div class="node"><div class="code">G2B</div><div class="desc">政府 → 企业</div></div>
+      <div class="node"><div class="code">G2C</div><div class="desc">政府 → 个人</div></div>
+      <div class="node"><div class="code">O2O</div><div class="desc">线上 → 线下</div></div>
+    </div>
+  </div>
+
+  <h3>衍生模式解读</h3>
+  <table class="matrix">
+    <thead>
+      <tr><th>模式</th><th>含义</th><th>代表案例</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>B2B2C</td><td>企业通过中间平台触达消费者</td><td>天猫商家、微信小程序、美团外卖</td></tr>
+      <tr><td>C2C</td><td>个人对个人交易</td><td>闲鱼、转转、二手平台</td></tr>
+      <tr><td>C2B</td><td>个人向企业出售（众包、众包）</td><td>猪八戒、威客、知乎 Live</td></tr>
+      <tr><td>G2B</td><td>政府对企业提供服务</td><td>电子招投标、税务申报系统</td></tr>
+      <tr><td>G2C</td><td>政府对个人提供服务</td><td>市民卡、社保、政务 APP</td></tr>
+      <tr><td>O2O</td><td>线上引流、线下消费</td><td>美团、大众点评、滴滴、盒马</td></tr>
+    </tbody>
+  </table>
+
+  <div class="tip">
+    <b>现实趋势：</b>越来越多公司是"混合模式"。例如美团既服务商家（B2B），又服务消费者（B2C），还让骑手接单（C2C/C2B），已经不再是单一模型。
+  </div>
+</section>
+
+<!-- ============ 第五页 · 学习总结 ============ -->
+<section>
+  <div class="section-head">
+    <div class="num">PART 05 · 学习总结</div>
+    <h2>一页带走所有要点</h2>
+    <div class="lead">最核心的记忆框架与下一步学习建议</div>
+  </div>
+
+  <div class="summary">
+    <h3>一句话记住本质</h3>
+    <p style="font-size:12pt; line-height:1.8">
+      <strong>B2B</strong> 卖产品给企业，决策靠理性；<strong>B2C</strong> 卖产品给人，决策靠感性。
+      所有差异——营销方式、销售周期、定价策略——都从这一点出发。
+    </p>
+  </div>
+
+  <h3>五个核心判断指标</h3>
+  <div class="kpis">
+    <div class="kpi">
+      <div class="label">谁买单</div>
+      <div class="b2b-val">企业 / 机构</div>
+      <div style="font-size:9pt; color:#888; margin:2pt 0">vs</div>
+      <div class="b2c-val">个人</div>
+    </div>
+    <div class="kpi">
+      <div class="label">谁决策</div>
+      <div class="b2b-val">多人多角色</div>
+      <div style="font-size:9pt; color:#888; margin:2pt 0">vs</div>
+      <div class="b2c-val">个人 + 情绪</div>
+    </div>
+    <div class="kpi">
+      <div class="label">决策周期</div>
+      <div class="b2b-val">周 ~ 年</div>
+      <div style="font-size:9pt; color:#888; margin:2pt 0">vs</div>
+      <div class="b2c-val">秒 ~ 天</div>
+    </div>
+    <div class="kpi">
+      <div class="label">单笔金额</div>
+      <div class="b2b-val">大额低频</div>
+      <div style="font-size:9pt; color:#888; margin:2pt 0">vs</div>
+      <div class="b2c-val">小额高频</div>
+    </div>
+    <div class="kpi">
+      <div class="label">关系深度</div>
+      <div class="b2b-val">长期合作</div>
+      <div style="font-size:9pt; color:#888; margin:2pt 0">vs</div>
+      <div class="b2c-val">弱连接</div>
+    </div>
+  </div>
+
+  <h3>下一步学习路径建议</h3>
+  <div class="paths">
+    <div class="path">
+      <h4>B2B 深入方向</h4>
+      <div class="items">SaaS 模式 · 客户成功（CSM） · 大客户管理（KAM） · 招投标流程 · 续费与增购策略</div>
+    </div>
+    <div class="path">
+      <h4>B2C 深入方向</h4>
+      <div class="items">私域运营 · 品牌种草 · 用户增长 AARRR · 漏斗转化 · 内容电商与直播带货</div>
+    </div>
+    <div class="path">
+      <h4>实战结合</h4>
+      <div class="items">研究一家上市公司年报 · 看收入结构区分 B 端 / C 端 · 拆解混合模式公司</div>
+    </div>
+  </div>
+
+  <div class="spacer-md"></div>
+  <p style="text-align:center; color:#888; font-size:10pt">— 本手册完 · 适用于个人复习与归档保存 —</p>
+</section>
+
+</body>
+</html>
