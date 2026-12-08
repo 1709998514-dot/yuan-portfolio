@@ -2,374 +2,179 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
 <title>B2B 与 B2C 学习手册</title>
 <style>
-  @page {
-    size: A4;
-    margin: 18mm 16mm 18mm 16mm;
-    @bottom-center {
-      content: "B2B & B2C 学习手册 · 雅情";
-      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-      font-size: 9pt;
-      color: #888;
-    }
-    @bottom-right {
-      content: "第 " counter(page) " 页 / 共 " counter(pages) " 页";
-      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-      font-size: 9pt;
-      color: #888;
-    }
-  }
-  @page :first {
-    margin: 0;
-    @bottom-center { content: ""; }
-    @bottom-right { content: ""; }
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body {
-    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-    color: #1f2937;
-    line-height: 1.7;
-    font-size: 11pt;
-  }
+:root{
+  --navy:#0c447c; --blue:#185fa5; --sky:#378add;
+  --violet:#534ab7; --line:#d6e4f4; --soft:#f5f9fd;
+  --ink:#1f2937;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+  color:var(--ink);line-height:1.75;font-size:15px;
+  word-wrap:break-word;overflow-wrap:break-word;
+}
 
-  /* 封面 */
-  .cover {
-    width: 210mm;
-    height: 297mm;
-    background: linear-gradient(135deg, #0c447c 0%, #185fa5 100%);
-    color: #fff;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 30mm 24mm;
-    page-break-after: always;
-  }
-  .cover .label {
-    font-size: 11pt;
-    letter-spacing: 4px;
-    color: #b5d4f4;
-    margin-bottom: 12mm;
-    font-weight: 500;
-  }
-  .cover h1 {
-    font-size: 42pt;
-    font-weight: 500;
-    line-height: 1.2;
-    margin-bottom: 8mm;
-    color: #fff;
-  }
-  .cover .subtitle {
-    font-size: 16pt;
-    color: #e6f1fb;
-    margin-bottom: 4mm;
-    font-weight: 400;
-  }
-  .cover .desc {
-    font-size: 12pt;
-    color: #b5d4f4;
-    line-height: 1.8;
-    max-width: 130mm;
-    margin-bottom: 24mm;
-  }
-  .cover .meta {
-    margin-top: auto;
-    border-top: 0.5pt solid #378add;
-    padding-top: 6mm;
-    width: 100%;
-  }
-  .cover .meta-row {
-    display: flex;
-    justify-content: space-between;
-    color: #b5d4f4;
-    font-size: 11pt;
-  }
-  .cover .meta-row strong {
-    color: #fff;
-    font-weight: 500;
-  }
+/* ===== 屏幕：卡片式布局 ===== */
+@media screen{
+  body{background:#e9eef5;padding:20px 12px}
+  section{background:#fff;max-width:960px;margin:0 auto 22px;padding:38px 46px 46px;border-radius:10px;box-shadow:0 3px 18px rgba(12,68,124,.10)}
+  section.cover{min-height:calc(100vh - 40px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:linear-gradient(135deg,var(--navy) 0%,var(--blue) 100%);color:#fff;padding:60px 64px}
+}
+/* 封面 */
+.cover .label{font-size:12px;letter-spacing:4px;color:#b5d4f4;margin-bottom:26px;font-weight:500}
+.cover h1{font-size:52px;font-weight:500;line-height:1.25;margin-bottom:18px;color:#fff}
+.cover .subtitle{font-size:20px;color:#e6f1fb;margin-bottom:12px;font-weight:400}
+.cover .desc{font-size:14px;color:#b5d4f4;line-height:1.9;max-width:620px;margin-bottom:48px}
+.cover .meta{margin-top:auto;border-top:1px solid #378add;padding-top:22px;width:100%}
+.cover .meta-row{display:flex;justify-content:space-between;color:#b5d4f4;font-size:14px;padding:3px 0}
+.cover .meta-row strong{color:#fff;font-weight:500}
+/* 页眉 */
+.section-head{border-left:4px solid var(--blue);padding:2px 0 2px 14px;margin-bottom:26px}
+.section-head .num{font-size:12px;color:var(--sky);letter-spacing:2px;font-weight:500}
+.section-head h2{font-size:26px;font-weight:600;color:var(--navy);margin-top:4px;line-height:1.35}
+.section-head .lead{font-size:14px;color:#555;margin-top:6px}
+/* 引言 / 提示 */
+.intro{background:var(--soft);border-radius:6px;padding:18px 22px;margin-bottom:26px;border-left:3px solid var(--sky);font-size:15px;color:#333}
+.intro strong{color:var(--navy)}
+h3{font-size:18px;color:var(--navy);margin:26px 0 12px;font-weight:600;border-bottom:1px solid var(--line);padding-bottom:6px}
+.tip{background:#fffbe6;border:1px solid #fac775;border-left:3px solid #ba7517;border-radius:6px;padding:14px 18px;margin:18px 0;font-size:14px;color:#5c3d0c;line-height:1.7}
+.tip b{color:#854f0b}
+/* 对比卡 */
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+.card{border:1px solid var(--line);border-radius:8px;padding:20px 22px;background:#fff}
+.card.b2b{border-top:3px solid var(--violet)}
+.card.b2c{border-top:3px solid var(--blue)}
+.card .tag{display:inline-block;font-size:12px;padding:2px 10px;border-radius:4px;margin-bottom:8px;font-weight:600}
+.card.b2b .tag{background:#eeedfe;color:var(--violet)}
+.card.b2c .tag{background:#e6f1fb;color:var(--blue)}
+.card h4{font-size:17px;color:var(--navy);margin-bottom:2px;font-weight:600}
+.card .full{font-size:13px;color:#888;margin-bottom:12px}
+.card ul{list-style:none;padding:0}
+.card li{padding:6px 0;font-size:14px;color:#333;border-bottom:1px dotted var(--line)}
+.card li:last-child{border-bottom:none}
+.card li b{color:var(--navy)}
+/* 表格 */
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:20px}
+table.matrix{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+table.matrix th{background:var(--navy);color:#fff;padding:10px 12px;text-align:left;font-weight:600;font-size:14px;white-space:nowrap}
+table.matrix th:first-child{width:20%}
+table.matrix th:nth-child(2){background:#3c3489}
+table.matrix th:nth-child(3){background:var(--blue)}
+table.matrix td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.matrix td:first-child{font-weight:600;color:var(--navy);background:var(--soft);white-space:nowrap}
+table.matrix tr:nth-child(even) td{background:#fafcfe}
+table.matrix tr:nth-child(even) td:first-child{background:#eef4fa}
+/* 案例 */
+.cases{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+.case{border:1px solid var(--line);border-radius:6px;padding:16px 12px;text-align:center;background:#fff}
+.case .name{font-size:15px;font-weight:600;color:var(--navy);margin-bottom:4px}
+.case .role{font-size:12px;color:#888;margin-bottom:4px}
+.case .scene{font-size:12px;color:#555}
+.case.b2b{border-top:2px solid var(--violet)}
+.case.b2c{border-top:2px solid var(--blue)}
+.note{font-size:13px;color:#555;margin-bottom:22px;line-height:1.7}
+/* 谱系图 */
+.pedigree{background:var(--soft);border-radius:8px;padding:22px;margin-bottom:20px}
+.pedigree .row{display:flex;gap:12px;margin-bottom:12px;justify-content:center;flex-wrap:wrap}
+.pedigree .row:last-child{margin-bottom:0}
+.pedigree .node{background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px 16px;text-align:center;min-width:130px}
+.pedigree .node.core{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pedigree .node.bridge{background:var(--sky);color:#fff;border-color:var(--sky)}
+.pedigree .node .code{font-size:16px;font-weight:600;margin-bottom:2px}
+.pedigree .node .desc{font-size:12px;opacity:.85}
+.pedigree .arrow{align-self:center;color:var(--sky);font-size:18px}
+/* 总结 */
+.summary{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;border-radius:8px;padding:24px 28px;margin:18px 0}
+.summary h3{color:#fff;border-bottom:1px solid var(--sky);margin-top:0}
+.summary p,.summary li{color:#e6f1fb}
+.summary strong{color:#fff}
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:18px 0}
+.kpi{background:var(--soft);border-radius:6px;padding:16px 10px;text-align:center;border:1px solid var(--line)}
+.kpi .label{font-size:12px;color:#555;margin-bottom:6px}
+.kpi .b2b-val{font-size:14px;color:var(--violet);font-weight:600;line-height:1.4}
+.kpi .b2c-val{font-size:14px;color:var(--blue);font-weight:600;line-height:1.4}
+.kpi .vs{font-size:11px;color:#999;margin:4px 0}
+/* 路径 */
+.paths{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0}
+.path{border:1px solid var(--line);border-radius:8px;padding:18px;background:#fff}
+.path h4{color:var(--navy);font-size:15px;font-weight:600;margin-bottom:10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.path .items{font-size:13px;color:#444;line-height:1.8}
+.spacer-md{height:20px}
+.end{text-align:center;color:#888;font-size:13px}
 
-  /* 内页容器 */
-  .page {
-    page-break-after: always;
-  }
-  .page:last-child {
-    page-break-after: avoid;
-  }
-
-  /* 页眉 */
-  .section-head {
-    border-left: 4pt solid #185fa5;
-    padding: 2pt 0 2pt 12pt;
-    margin-bottom: 8mm;
-  }
-  .section-head .num {
-    font-size: 10pt;
-    color: #378add;
-    letter-spacing: 2px;
-    font-weight: 500;
-  }
-  .section-head h2 {
-    font-size: 22pt;
-    font-weight: 500;
-    color: #0c447c;
-    margin-top: 2pt;
-  }
-  .section-head .lead {
-    font-size: 11pt;
-    color: #555;
-    margin-top: 3pt;
-  }
-
-  /* 引言 */
-  .intro {
-    background: #f5f9fd;
-    border-radius: 6pt;
-    padding: 6mm 7mm;
-    margin-bottom: 8mm;
-    border-left: 3pt solid #378add;
-    font-size: 11pt;
-    color: #333;
-  }
-  .intro strong { color: #0c447c; }
-
-  /* 章节标题 */
-  h3 {
-    font-size: 14pt;
-    color: #0c447c;
-    margin: 6mm 0 3mm 0;
-    font-weight: 500;
-    border-bottom: 0.5pt solid #d6e4f4;
-    padding-bottom: 2pt;
-  }
-
-  /* 对比卡 */
-  .compare-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 5mm;
-    margin-bottom: 6mm;
-  }
-  .card {
-    border: 0.5pt solid #d6e4f4;
-    border-radius: 6pt;
-    padding: 5mm 6mm;
-    background: #fff;
-  }
-  .card.b2b { border-top: 3pt solid #534ab7; }
-  .card.b2c { border-top: 3pt solid #185fa5; }
-  .card .tag {
-    display: inline-block;
-    font-size: 9pt;
-    padding: 1pt 6pt;
-    border-radius: 3pt;
-    margin-bottom: 3pt;
-    font-weight: 500;
-  }
-  .card.b2b .tag { background: #eeedfe; color: #534ab7; }
-  .card.b2c .tag { background: #e6f1fb; color: #185fa5; }
-  .card h4 {
-    font-size: 15pt;
-    color: #0c447c;
-    margin-bottom: 2pt;
-    font-weight: 500;
-  }
-  .card .full {
-    font-size: 10pt;
-    color: #888;
-    margin-bottom: 4pt;
-  }
-  .card ul {
-    list-style: none;
-    padding: 0;
-  }
-  .card li {
-    padding: 2pt 0;
-    font-size: 10.5pt;
-    color: #333;
-    border-bottom: 0.3pt dotted #d6e4f4;
-  }
-  .card li:last-child { border-bottom: none; }
-  .card li b { color: #0c447c; }
-
-  /* 维度表 */
-  table.matrix {
-    width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 5mm;
-    font-size: 10pt;
-  }
-  table.matrix th {
-    background: #0c447c;
-    color: #fff;
-    padding: 4pt 6pt;
-    text-align: left;
-    font-weight: 500;
-    font-size: 10.5pt;
-  }
-  table.matrix th:first-child { width: 18%; }
-  table.matrix th:nth-child(2) { background: #3c3489; }
-  table.matrix th:nth-child(3) { background: #185fa5; }
-  table.matrix td {
-    padding: 4pt 6pt;
-    border-bottom: 0.3pt solid #d6e4f4;
-    vertical-align: top;
-  }
-  table.matrix td:first-child {
-    font-weight: 500;
-    color: #0c447c;
-    background: #f5f9fd;
-  }
-  table.matrix tr:nth-child(even) td { background: #fafcfe; }
-  table.matrix tr:nth-child(even) td:first-child { background: #eef4fa; }
-
-  /* 案例网格 */
-  .cases {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 3mm;
-    margin-bottom: 6mm;
-  }
-  .case {
-    border: 0.5pt solid #d6e4f4;
-    border-radius: 4pt;
-    padding: 4mm;
-    text-align: center;
-    background: #fff;
-  }
-  .case .name {
-    font-size: 11pt;
-    font-weight: 500;
-    color: #0c447c;
-    margin-bottom: 2pt;
-  }
-  .case .role {
-    font-size: 9pt;
-    color: #888;
-    margin-bottom: 2pt;
-  }
-  .case .scene {
-    font-size: 9pt;
-    color: #555;
-  }
-  .case.b2b { border-top: 2pt solid #534ab7; }
-  .case.b2c { border-top: 2pt solid #185fa5; }
-
-  /* 谱系图 */
-  .pedigree {
-    background: #f5f9fd;
-    border-radius: 6pt;
-    padding: 6mm;
-    margin-bottom: 5mm;
-  }
-  .pedigree .row {
-    display: flex;
-    gap: 4mm;
-    margin-bottom: 4mm;
-    justify-content: center;
-  }
-  .pedigree .row:last-child { margin-bottom: 0; }
-  .pedigree .node {
-    background: #fff;
-    border: 0.5pt solid #d6e4f4;
-    border-radius: 4pt;
-    padding: 3mm 4mm;
-    text-align: center;
-    min-width: 32mm;
-  }
-  .pedigree .node.core { background: #0c447c; color: #fff; border-color: #0c447c; }
-  .pedigree .node.bridge { background: #378add; color: #fff; border-color: #378add; }
-  .pedigree .node .code {
-    font-size: 12pt;
-    font-weight: 500;
-    margin-bottom: 1pt;
-  }
-  .pedigree .node .desc {
-    font-size: 9pt;
-    opacity: 0.85;
-  }
-  .pedigree .arrow {
-    align-self: center;
-    color: #378add;
-    font-size: 14pt;
-  }
-
-  /* 总结卡 */
-  .summary {
-    background: linear-gradient(135deg, #0c447c 0%, #185fa5 100%);
-    color: #fff;
-    border-radius: 6pt;
-    padding: 7mm 8mm;
-    margin: 4mm 0;
-  }
-  .summary h3 {
-    color: #fff;
-    border-bottom: 0.5pt solid #378add;
-    margin-top: 0;
-  }
-  .summary p, .summary li { color: #e6f1fb; }
-  .summary strong { color: #fff; }
-
-  /* 5 行指标卡 */
-  .kpis {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 3mm;
-    margin: 4mm 0;
-  }
-  .kpi {
-    background: #f5f9fd;
-    border-radius: 4pt;
-    padding: 4mm 3mm;
-    text-align: center;
-    border: 0.5pt solid #d6e4f4;
-  }
-  .kpi .label { font-size: 9pt; color: #555; margin-bottom: 2pt; }
-  .kpi .b2b-val { font-size: 11pt; color: #534ab7; font-weight: 500; }
-  .kpi .b2c-val { font-size: 11pt; color: #185fa5; font-weight: 500; }
-
-  /* 提示框 */
-  .tip {
-    background: #fffbe6;
-    border: 0.5pt solid #fac775;
-    border-left: 3pt solid #ba7517;
-    border-radius: 4pt;
-    padding: 4mm 5mm;
-    margin: 4mm 0;
-    font-size: 10.5pt;
-    color: #5c3d0c;
-  }
-  .tip b { color: #854f0b; }
-
-  /* 路径建议 */
-  .paths {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 4mm;
-    margin: 4mm 0;
-  }
-  .path {
-    border: 0.5pt solid #d6e4f4;
-    border-radius: 6pt;
-    padding: 5mm;
-    background: #fff;
-  }
-  .path h4 {
-    color: #0c447c;
-    font-size: 12pt;
-    font-weight: 500;
-    margin-bottom: 3pt;
-    border-bottom: 0.5pt solid #d6e4f4;
-    padding-bottom: 2pt;
-  }
-  .path .items { font-size: 10pt; color: #444; line-height: 1.7; }
-
-  .spacer-sm { height: 3mm; }
-  .spacer-md { height: 6mm; }
-
-  ul.list { padding-left: 5mm; }
-  ul.list li { padding: 1.5pt 0; }
+/* ===== 平板 ===== */
+@media screen and (max-width:860px){
+  section{padding:28px 26px 32px}
+  section.cover{padding:44px 38px}
+  .cover h1{font-size:44px}
+  .cases{grid-template-columns:repeat(2,1fr)}
+  .kpis{grid-template-columns:repeat(3,1fr)}
+  .paths{grid-template-columns:1fr}
+  .section-head h2{font-size:23px}
+}
+/* ===== 手机 ===== */
+@media screen and (max-width:560px){
+  body{padding:10px 8px;font-size:14px}
+  section{padding:22px 18px 26px;margin-bottom:14px;border-radius:8px}
+  section.cover{min-height:calc(100vh - 20px);padding:36px 24px}
+  .cover h1{font-size:34px}
+  .cover .label{font-size:11px;letter-spacing:3px;margin-bottom:18px}
+  .cover .subtitle{font-size:17px}
+  .cover .desc{font-size:13px;margin-bottom:32px}
+  .cover .meta-row{font-size:12px}
+  .section-head h2{font-size:20px}
+  .section-head .lead{font-size:13px}
+  .intro{font-size:14px;padding:14px 16px}
+  h3{font-size:16px}
+  .compare-grid{grid-template-columns:1fr;gap:12px}
+  .cases{grid-template-columns:1fr 1fr;gap:8px}
+  .case{padding:12px 8px}
+  .case .name{font-size:13px}
+  .case .role,.case .scene{font-size:11px}
+  .kpis{grid-template-columns:1fr 1fr;gap:8px}
+  .kpi{padding:12px 8px}
+  .pedigree{padding:14px}
+  .pedigree .row{gap:8px}
+  .pedigree .node{min-width:100px;padding:10px 8px;flex:1 1 100px}
+  .pedigree .node .code{font-size:14px}
+  .pedigree .node .desc{font-size:11px}
+  .tip{font-size:13px;padding:12px 14px}
+  .summary{padding:18px 20px}
+  .table-wrap{margin-bottom:14px}
+  table.matrix{min-width:500px;font-size:13px}
+  table.matrix th,table.matrix td{padding:8px 10px}
+}
+/* ===== 打印（保留原 A4 排版） ===== */
+@page{
+  size:A4;margin:18mm 16mm 18mm 16mm;
+  @bottom-center{content:"B2B & B2C 学习手册 · 雅情";font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:9pt;color:#888}
+  @bottom-right{content:"第 " counter(page) " 页 / 共 " counter(pages) " 页";font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:9pt;color:#888}
+}
+@page :first{margin:0;@bottom-center{content:""}@bottom-right{content:""}}
+@media print{
+  body{background:#fff;padding:0;font-size:11pt;line-height:1.7}
+  section{background:#fff;max-width:none;margin:0;padding:0;border-radius:0;box-shadow:none}
+  section.cover{width:210mm;height:297mm;min-height:0;padding:30mm 24mm;page-break-after:always}
+  .page{page-break-after:always}
+  .page:last-child{page-break-after:avoid}
+  .table-wrap{overflow:visible}
+  table.matrix{min-width:0;font-size:10pt}
+  .cases{grid-template-columns:repeat(4,1fr)}
+  .kpis{grid-template-columns:repeat(5,1fr)}
+  .paths{grid-template-columns:repeat(3,1fr)}
+  .compare-grid{grid-template-columns:1fr 1fr}
+  .cover h1{font-size:42pt}
+  .cover .subtitle{font-size:16pt}
+  .cover .desc{font-size:12pt}
+  .section-head h2{font-size:22pt}
+  h3{font-size:14pt}
+}
 </style>
 </head>
 <body>
@@ -423,7 +228,7 @@
   </div>
 
   <h3>本质差异速览</h3>
-  <table class="matrix">
+  <div class="table-wrap"><table class="matrix">
     <thead>
       <tr>
         <th>对比项</th>
@@ -437,7 +242,7 @@
       <tr><td>决策周期</td><td>数周 ~ 数年（含 POC、招标）</td><td>数秒 ~ 数天</td></tr>
       <tr><td>单笔金额</td><td>大额、低频、批量</td><td>小额、高频、零散</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <div class="tip">
     <b>记忆口诀：</b>B2B 重"关系深"——一个客户养一年；B2C 重"流量大"——一千个客户买一次。
@@ -452,7 +257,7 @@
     <div class="lead">从营销到关系——所有打法差异都源自这八个维度</div>
   </div>
 
-  <table class="matrix">
+  <div class="table-wrap"><table class="matrix">
     <thead>
       <tr>
         <th>维度</th>
@@ -470,7 +275,7 @@
       <tr><td>价格策略</td><td>谈判、招标、定制；一客一价、量价挂钩</td><td>明码标价、统一定价；促销、优惠券</td></tr>
       <tr><td>客户关系</td><td>长期、顾问式；客户成功 + 续费</td><td>短期、流量式；拉新 + 复购</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <div class="tip">
     <b>判断一家公司是 B2B 还是 B2C，最快的办法：</b>看它把钱花在销售员（BD）身上还是花在广告投放上。前者偏 B2B，后者偏 B2C。
@@ -492,7 +297,7 @@
     <div class="case b2b"><div class="name">Salesforce</div><div class="role">全球 CRM 龙头</div><div class="scene">SaaS 订阅</div></div>
     <div class="case b2b"><div class="name">京东企业购</div><div class="role">企业办公采购</div><div class="scene">对公商城</div></div>
   </div>
-  <p style="font-size:10pt; color:#555; margin-bottom:6mm">其他 B2B 玩家：钉钉 / 飞书（办公协同）、携程商旅、找钢网、震坤行（MRO 工业品）、美菜网（餐饮采购）</p>
+  <p class="note">其他 B2B 玩家：钉钉 / 飞书（办公协同）、携程商旅、找钢网、震坤行（MRO 工业品）、美菜网（餐饮采购）</p>
 
   <h3>B2C 典型代表</h3>
   <div class="cases">
@@ -501,7 +306,7 @@
     <div class="case b2c"><div class="name">苹果 / 小米</div><div class="role">品牌消费电子</div><div class="scene">官网 + 门店</div></div>
     <div class="case b2c"><div class="name">美团 / 抖音</div><div class="role">本地 + 内容电商</div><div class="scene">高频生活场景</div></div>
   </div>
-  <p style="font-size:10pt; color:#555">其他 B2C 玩家：拼多多（下沉电商）、瑞幸（咖啡连锁）、完美日记（美妆）、喜茶 / 奈雪（新茶饮）</p>
+  <p class="note">其他 B2C 玩家：拼多多（下沉电商）、瑞幸（咖啡连锁）、完美日记（美妆）、喜茶 / 奈雪（新茶饮）</p>
 
   <div class="tip">
     <b>关键指标差异：</b>B2B 看 <b>销售线索数、续费率、ARPU</b>（每客户收入）；B2C 看 <b>流量、转化率、客单价、复购率</b>。
@@ -523,9 +328,9 @@
       <div class="node core"><div class="code">B2C</div><div class="desc">企业 → 个人</div></div>
     </div>
     <div class="row">
-      <div class="node bridge" style="min-width:65mm"><div class="code">B2B2C</div><div class="desc">企业 → 平台 → 个人</div></div>
+      <div class="node bridge"><div class="code">B2B2C</div><div class="desc">企业 → 平台 → 个人</div></div>
     </div>
-    <div class="row" style="gap:2mm">
+    <div class="row">
       <div class="node"><div class="code">C2C</div><div class="desc">个人 ↔ 个人</div></div>
       <div class="node"><div class="code">C2B</div><div class="desc">个人 → 企业</div></div>
       <div class="node"><div class="code">G2B</div><div class="desc">政府 → 企业</div></div>
@@ -535,7 +340,7 @@
   </div>
 
   <h3>衍生模式解读</h3>
-  <table class="matrix">
+  <div class="table-wrap"><table class="matrix">
     <thead>
       <tr><th>模式</th><th>含义</th><th>代表案例</th></tr>
     </thead>
@@ -547,7 +352,7 @@
       <tr><td>G2C</td><td>政府对个人提供服务</td><td>市民卡、社保、政务 APP</td></tr>
       <tr><td>O2O</td><td>线上引流、线下消费</td><td>美团、大众点评、滴滴、盒马</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <div class="tip">
     <b>现实趋势：</b>越来越多公司是"混合模式"。例如美团既服务商家（B2B），又服务消费者（B2C），还让骑手接单（C2C/C2B），已经不再是单一模型。
@@ -564,7 +369,7 @@
 
   <div class="summary">
     <h3>一句话记住本质</h3>
-    <p style="font-size:12pt; line-height:1.8">
+    <p>
       <strong>B2B</strong> 卖产品给企业，决策靠理性；<strong>B2C</strong> 卖产品给人，决策靠感性。
       所有差异——营销方式、销售周期、定价策略——都从这一点出发。
     </p>
@@ -575,31 +380,31 @@
     <div class="kpi">
       <div class="label">谁买单</div>
       <div class="b2b-val">企业 / 机构</div>
-      <div style="font-size:9pt; color:#888; margin:2pt 0">vs</div>
+      <div class="vs">vs</div>
       <div class="b2c-val">个人</div>
     </div>
     <div class="kpi">
       <div class="label">谁决策</div>
       <div class="b2b-val">多人多角色</div>
-      <div style="font-size:9pt; color:#888; margin:2pt 0">vs</div>
+      <div class="vs">vs</div>
       <div class="b2c-val">个人 + 情绪</div>
     </div>
     <div class="kpi">
       <div class="label">决策周期</div>
       <div class="b2b-val">周 ~ 年</div>
-      <div style="font-size:9pt; color:#888; margin:2pt 0">vs</div>
+      <div class="vs">vs</div>
       <div class="b2c-val">秒 ~ 天</div>
     </div>
     <div class="kpi">
       <div class="label">单笔金额</div>
       <div class="b2b-val">大额低频</div>
-      <div style="font-size:9pt; color:#888; margin:2pt 0">vs</div>
+      <div class="vs">vs</div>
       <div class="b2c-val">小额高频</div>
     </div>
     <div class="kpi">
       <div class="label">关系深度</div>
       <div class="b2b-val">长期合作</div>
-      <div style="font-size:9pt; color:#888; margin:2pt 0">vs</div>
+      <div class="vs">vs</div>
       <div class="b2c-val">弱连接</div>
     </div>
   </div>
@@ -621,7 +426,7 @@
   </div>
 
   <div class="spacer-md"></div>
-  <p style="text-align:center; color:#888; font-size:10pt">— 本手册完 · 适用于个人复习与归档保存 —</p>
+  <p class="end">— 本手册完 · 适用于个人复习与归档保存 —</p>
 </section>
 
 </body>
