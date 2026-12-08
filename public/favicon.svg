@@ -1,4 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#F4F1EA"/>
-  <text x="32" y="44" font-family="Georgia, serif" font-size="36" font-weight="700" fill="#242724" text-anchor="middle">Y<tspan fill="#B96F50">.</tspan></text>
+  <rect width="64" height="64" rx="14" fill="#171D24"/>
+  <path d="M38 56H12L38 30ZM56 46 46 56V16H6L16 6h40Z" fill="#D7E2EA"/>
 </svg>

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowDownRight, ArrowUpRight, ArrowRight, X, Plus, Mail, Menu as MenuIcon } from 'lucide-react'
 
-// Relative base keeps assets working on root, subpath and GitHub Pages deployments.
+// Local assets ship with the project and resolve under any base path.
 const asset = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`
 
 type GalleryItem = { src: string; label: string; note: string }
@@ -51,11 +51,11 @@ const phoneCaseGallery: GalleryItem[] = [
 
 const cesGallery: GalleryItem[] = [
   { src: asset('ces-invitation-redacted.jpg'), label: 'CES 参展确认函', note: 'CES 2027 公司注册确认函节选。' },
-  { src: asset('ces-quote-01.jpg'), label: '英文报价 PPT · 01', note: '产品图片、英文规格与报价信息。' },
-  { src: asset('ces-quote-02.jpg'), label: '英文报价 PPT · 02', note: '产品图片、英文规格与报价信息。' },
-  { src: asset('ces-quote-03.jpg'), label: '英文报价 PPT · 03', note: '产品图片、英文规格与报价信息。' },
-  { src: asset('ces-quote-04.jpg'), label: '英文报价 PPT · 04', note: '产品图片、英文规格与报价信息。' },
-  { src: asset('ces-quote-05.jpg'), label: '英文报价 PPT · 05', note: '产品图片、英文规格与报价信息。' },
+  { src: asset('ces-quote-01.jpg'), label: '英文报价表 · 01', note: '产品图片、英文规格与报价信息。' },
+  { src: asset('ces-quote-02.jpg'), label: '英文报价表 · 02', note: '产品图片、英文规格与报价信息。' },
+  { src: asset('ces-quote-03.jpg'), label: '英文报价表 · 03', note: '产品图片、英文规格与报价信息。' },
+  { src: asset('ces-quote-04.jpg'), label: '英文报价表 · 04', note: '产品图片、英文规格与报价信息。' },
+  { src: asset('ces-quote-05.jpg'), label: '英文报价表 · 05', note: '产品图片、英文规格与报价信息。' },
 ]
 
 // Row 1 — website / CES / WeChat: real screenshots only, no product imagery.
@@ -155,18 +155,18 @@ const projects: Project[] = [
     type: 'OVERSEAS MARKETING / EXHIBITION',
     year: '2026—27',
     image: asset('ces-quote-01.jpg'),
-    detail: '参与公司 CES 2027 国际消费电子展前期筹备，整理英文产品报价资料、型号适配表及海外客户沟通内容。',
-    background: '公司筹备参加 CES 2027 国际消费电子展，需要成体系的英文产品资料、报价演示与型号适配信息，用于海外客户沟通与展会展示。',
+    detail: '参与公司 CES 2027 国际消费电子展前期筹备，制作产品英文报价表、型号表及海外客户沟通资料。',
+    background: '公司筹备参加 CES 2027 国际消费电子展，需要成体系的产品英文报价表、型号表与海外客户沟通资料，用于展会展示与客户对接。',
     layout: 'work-card',
     gallery: cesGallery,
     role: '展会资料整理与英文产品展示支持',
-    scope: 'CES 筹备 · 英文产品 PPT · 型号规格表',
+    scope: 'CES 筹备 · 英文报价表 · 型号表',
     focus: '公司展会筹备与产品资料支持',
-    responsibilities: ['整理 CES 2027 公司注册确认函及展会背景资料', '制作英文产品报价与展示 PPT，梳理图片、材质、厚度、MOQ、颜色及报价信息', '整理平板保护套英文型号表，梳理品牌、设备适配型号、库存状态与单价', '准备海外客户沟通资料'],
-    outcome: ['形成 5 页手机壳英文产品报价 PPT', '整理 22 条平板保护套型号记录，便于按品牌和设备型号查询', '保留原始 PPTX 与 Excel 文件，便于招聘者查看具体资料'],
+    responsibilities: ['整理 CES 2027 公司注册确认函及展会背景资料', '制作产品英文报价表与展示资料，梳理产品图片、材质、厚度、MOQ、颜色及报价信息', '整理平板保护套英文型号表，梳理品牌、设备适配型号、库存状态与单价', '准备海外客户沟通资料'],
+    outcome: ['制作产品英文报价表与英文型号表，整理产品图片、规格、报价及设备适配信息', '按品牌与设备型号整理平板保护套适配资料，支持多型号信息查询', '选取部分英文报价表与型号表作为示例资料，更多同类工作表未对外展示'],
     files: [
-      { label: 'English Product Quotation PPT', href: asset('resources/Crystal-Color-Clear-Magnetic-Quotation-Sheet.pptx'), detail: '5-page original PowerPoint · Phone case range and quotations' },
-      { label: 'Tablet Case Model List (Excel)', href: asset('resources/360-Rotating-Foldable-Stand-Tablet-Case-Model-List.xlsx'), detail: 'Original Excel workbook · 22 model records · 11 source columns' },
+      { label: 'English Product Quotation Sheet', href: asset('resources/Crystal-Color-Clear-Magnetic-Quotation-Sheet.pptx'), detail: '英文报价表节选 · 手机壳产品与报价信息' },
+      { label: 'Tablet Case Model List (Excel)', href: asset('resources/360-Rotating-Foldable-Stand-Tablet-Case-Model-List.xlsx'), detail: '英文型号表节选 · 平板保护套品牌与适配信息' },
     ],
     variant: 'ces',
   },
@@ -184,7 +184,7 @@ const projects: Project[] = [
     scope: '6 个平台 · 内容策划 · 拍摄剪辑 · 数据复盘',
     focus: '国内外社媒账号与内容运营',
     responsibilities: ['维护小红书、抖音、微信视频号等国内渠道，参与选题策划、文案撰写、拍摄、剪辑与发布', '参与 Instagram、Facebook、YouTube 等海外账号搭建与日常维护', '围绕产品功能、配色、工厂环境、生产流程及批发定制服务规划内容主题', '根据平台内容形态调整视频比例、字幕语言、标题与标签', '跟踪播放量、粉丝与互动数据，观察不同内容主题的表现'],
-    outcome: ['抖音主页截图记录 726 位粉丝、666 次获赞；视频号主页截图记录 279 位关注者；小红书主页截图记录 141 位粉丝、194 次获赞与收藏', 'Facebook 主页截图记录 286 位粉丝；Instagram 主页截图记录 16 位粉丝、10 条帖子；海外渠道持续发布产品与工厂内容', '多条代表视频内容覆盖产品展示、供应商主题、客户来访、外贸出货等方向'],
+    outcome: ['运营抖音、视频号、小红书等国内账号，累计获得抖音 726 位粉丝与 666 次获赞、视频号 279 位关注者、小红书 141 位粉丝与 194 次获赞与收藏', '搭建并维护 Facebook、Instagram 等海外账号，Facebook 积累 286 位粉丝，Instagram 积累 16 位粉丝并发布 10 条帖子', '策划并发布多条产品与工厂主题视频，内容覆盖产品展示、供应商主题、客户来访与外贸出货等方向'],
     variant: 'social',
   },
   {
@@ -201,7 +201,7 @@ const projects: Project[] = [
     scope: '选题策划 · 原创文案 · 图文排版 · 数据跟踪',
     focus: '产品内容与企业品牌传播',
     responsibilities: ['围绕新品上市、产品系列及功能卖点策划公众号选题', '撰写产品介绍与企业宣传文案，梳理产品功能、外观、配色及应用场景', '完成图文素材整理、文章排版、发布与日常维护', '跟踪文章阅读、点赞、分享及留言等数据'],
-    outcome: ['公众号主页截图显示总用户数 56 人、原创内容 12 篇', '按发布列表中可辨识的 14 条记录统计：总浏览量 1,122 次，单篇平均 80.1 次，中位数 60.5 次', '代表文章《走进祺伟科技｜专注手机壳生产、批发与定制》浏览 256 次'],
+    outcome: ['运营公众号期间累计发布 12 篇原创内容，账号总用户 56 人', '按已发布文章统计，14 条记录总浏览量 1,122 次，单篇平均 80.1 次，中位数 60.5 次', '撰写代表产品文章《iPhone Duo Series｜炫影散热壳》，围绕散热结构、旋转支架与材质卖点展开'],
     variant: 'wechat',
   },
 ]
@@ -297,7 +297,7 @@ function Navbar() {
           {links.map((link) => <a key={link.href} href={link.href}>{link.label}</a>)}
         </nav>
         <div className="nav-side">
-          <a className="nav-mail" href="mailto:15938615608@163.com">Email <ArrowUpRight size={14} /></a>
+          <a className="nav-mail" href="mailto:13838616484@163.com">Email <ArrowUpRight size={14} /></a>
           <button type="button" className="nav-toggle" onClick={() => setOpen(true)} aria-label="打开菜单">
             <MenuIcon size={19} />
           </button>
@@ -351,7 +351,7 @@ function Hero() {
           <p className="hero-statement">让市场洞察<br /><em>转化为增长。</em></p>
           <div className="hero-actions">
             <a className="hero-primary" href="#work">查看项目 <ArrowDownRight size={17} /></a>
-            <a className="hero-secondary" href="mailto:15938615608@163.com">联系我 <ArrowUpRight size={15} /></a>
+            <a className="hero-secondary" href="mailto:13838616484@163.com">联系我 <ArrowUpRight size={15} /></a>
           </div>
         </div>
 
@@ -408,12 +408,12 @@ function MarqueeRow({ items, direction, label }: { items: typeof marqueeTop; dir
 
 function Marquee() {
   return (
-    <section className="marquee-section" aria-label="真实项目作品预览">
+    <section className="marquee-section" aria-label="真实项目内容预览">
       <div className="marquee-intro">
         <span className="section-no">00</span>
         <div>
-          <h2>Selected Screens</h2>
-          <p>来自官网、社媒、公众号与 CES 资料的真实项目截图。</p>
+          <h2>Selected Materials</h2>
+          <p>来自官网、社媒、公众号与 CES 项目的真实内容示例。</p>
         </div>
         <span className="marquee-intro-note">双向循环 · 悬停暂停</span>
       </div>
@@ -428,7 +428,7 @@ function Marquee() {
  * ------------------------------------------------------------------ */
 
 const timeline = [
-  { period: '2026 — 27', title: 'CES 2027 国际展会筹备', org: '佛山市祺伟科技有限公司', note: '整理英文产品报价 PPT、型号适配表与海外客户沟通资料。' },
+  { period: '2026 — 27', title: 'CES 2027 国际展会筹备', org: '佛山市祺伟科技有限公司', note: '制作产品英文报价表、型号表与海外客户沟通资料。' },
   { period: '2026', title: '企业英文官网内容运营', org: '佛山市祺伟科技有限公司', note: '独立负责官网后续内容更新、英文文案撰写、产品资料与视觉素材发布。' },
   { period: '2026', title: '国内外社交媒体矩阵运营', org: '佛山市祺伟科技有限公司', note: '参与小红书、抖音、视频号、Instagram、Facebook、YouTube 账号搭建与内容维护。' },
   { period: '2026', title: '微信公众号内容策划', org: '佛山市祺伟科技有限公司', note: '负责原创选题、文案组织、图文排版与后台数据跟踪。' },
@@ -449,13 +449,13 @@ function About() {
           <p className="about-lead">我是一名关注市场增长与商业落地的复合型运营人才，拥有国内外新媒体运营、海外客户开发、市场推广及商务项目协调经验。熟悉从内容策划、渠道维护到客户沟通与项目推进的工作流程。</p>
           <p className="about-body">曾负责国内外社交媒体平台运营，通过内容策划、产品推广及线上渠道开发海外客户；参与企业官网、公众号和 CES 2027 国际消费电子展参展筹备。我希望将市场分析、内容营销、商务沟通与数据能力结合起来，逐步独立负责市场项目与业务增长。</p>
           <div className="about-links">
-            <a href="mailto:15938615608@163.com"><Mail size={15} /> 15938615608@163.com <ArrowUpRight size={13} /></a>
+            <a href="mailto:13838616484@163.com"><Mail size={15} /> 13838616484@163.com <ArrowUpRight size={13} /></a>
             <a href="tel:13838616484">+86 138 3861 6484 <ArrowUpRight size={13} /></a>
           </div>
         </div>
       </div>
       <div className="about-timeline" data-reveal>
-        <div className="timeline-heading"><span className="section-no">01.1</span><h3>Experience &amp; Practice</h3><p>基于真实项目经历整理，不夸大职务与年限。</p></div>
+        <div className="timeline-heading"><span className="section-no">01.1</span><h3>Experience &amp; Practice</h3><p>按项目时间线梳理官网、社媒与展会相关实践。</p></div>
         <div className="timeline-list">
           {timeline.map((item) => (
             <article className="timeline-row" key={item.period + item.title}>
@@ -483,13 +483,13 @@ function CaseEvidence({ project }: { project: Project }) {
           <a className="evidence-figure evidence-figure-wide" href={asset('ces-invitation-redacted.jpg')} target="_blank" rel="noreferrer"><img src={asset('ces-invitation-redacted.jpg')} alt="CES 2027 company registration letter with personal details redacted" loading="lazy" /></a>
         </section>
         <section>
-          <div className="evidence-heading"><span className="case-kicker">02 / 英文产品资料</span><h3>英文产品报价 PPT</h3><p>完整页面展示，保留产品图片、英文规格与报价信息。</p></div>
+          <div className="evidence-heading"><span className="case-kicker">02 / 英文产品资料</span><h3>英文产品报价表</h3><p>节选页面展示，保留产品图片、英文规格与报价信息。</p></div>
           <div className="evidence-grid">{cesGallery.slice(1).map((item) => (
-            <figure className="evidence-figure" key={item.src}><a href={item.src} target="_blank" rel="noreferrer"><img src={item.src} alt={item.label} loading="lazy" /></a><figcaption><span>{item.label}</span><p>{item.note}</p></figcaption></figure>
+            <figure className="evidence-figure evidence-figure-landscape" key={item.src}><a href={item.src} target="_blank" rel="noreferrer"><img src={item.src} alt={item.label} loading="lazy" /></a><figcaption><span>{item.label}</span><p>{item.note}</p></figcaption></figure>
           ))}</div>
         </section>
         <section>
-          <div className="evidence-heading"><span className="case-kicker">03 / 型号资料</span><h3>英文型号表</h3><p>型号表来自原始 Excel，以下展示整张型号表预览。</p></div>
+          <div className="evidence-heading"><span className="case-kicker">03 / 型号资料</span><h3>英文型号表</h3><p>以下为英文型号表节选，原始表格可下载查看。</p></div>
           <a className="evidence-figure evidence-figure-wide" href={asset('ces-model-list-preview.png')} target="_blank" rel="noreferrer"><img src={asset('ces-model-list-preview.png')} alt="英文平板保护壳型号与适配表预览" loading="lazy" /></a>
         </section>
       </div>
@@ -502,21 +502,21 @@ function CaseEvidence({ project }: { project: Project }) {
         <section>
           <div className="evidence-heading"><span className="case-kicker">01 / CONTENT SHOWCASE</span><h3>六个平台内容展示</h3><p>展示不同平台的内容形态与运营方向。</p></div>
           <div className="evidence-grid evidence-grid-three">{socialShowcase.map((item) => (
-            <figure className="evidence-figure" key={item.title}><img src={item.src} alt={`${item.title} 内容截图`} loading="lazy" /><figcaption><span>{item.platform}</span><strong>{item.title}</strong><p>{item.views}</p></figcaption></figure>
+            <figure className="evidence-figure evidence-figure-landscape" key={item.title}><img src={item.src} alt={`${item.title} 内容作品`} loading="lazy" /><figcaption><span>{item.platform}</span><strong>{item.title}</strong><p>{item.views}</p></figcaption></figure>
           ))}</div>
         </section>
         <section>
-          <div className="evidence-heading"><span className="case-kicker">02 / ACCOUNT MATRIX</span><h3>平台账号矩阵</h3><p>国内外平台统一呈现，快速查看主页定位与阶段性数据。</p></div>
+          <div className="evidence-heading"><span className="case-kicker">02 / ACCOUNT MATRIX</span><h3>平台账号矩阵</h3><p>呈现各平台主页定位与阶段性数据。</p></div>
           <div className="evidence-grid evidence-grid-three">{socialAccounts.map((account) => (
-            <figure className="evidence-figure" key={account.en}><img src={account.src} alt={`${account.name}账号主页截图`} loading="lazy" /><figcaption><span>{account.en}</span><strong>{account.name}</strong><p>{account.handle} · {account.metric}</p></figcaption></figure>
+            <figure className="evidence-figure evidence-figure-portrait" key={account.en}><img src={account.src} alt={`${account.name} 账号主页`} loading="lazy" /><figcaption><span>{account.en}</span><strong>{account.name}</strong><p>{account.handle} · {account.metric}</p></figcaption></figure>
           ))}</div>
         </section>
         <section>
           <div className="evidence-heading"><span className="case-kicker">03 / FEATURED CONTENT</span><h3>表现较好的内容样例</h3><p>内容围绕产品展示、工厂生产与商务场景展开。</p></div>
           <div className="evidence-grid evidence-grid-three">
-            <figure className="evidence-figure"><img src={asset('social-douyin-posts.webp')} alt="抖音产品与工厂内容" loading="lazy" /><figcaption><span>DOUYIN / PRODUCT &amp; FACTORY</span><strong>产品展示</strong><p>通过实拍短视频呈现产品外观、配色与使用细节。</p></figcaption></figure>
-            <figure className="evidence-figure"><img src={asset('social-facebook-content.webp')} alt="Facebook海外社媒内容" loading="lazy" /><figcaption><span>FACEBOOK / BRAND CONTENT</span><strong>品牌传播</strong><p>围绕企业形象、产品信息与海外客户需求组织内容。</p></figcaption></figure>
-            <figure className="evidence-figure"><img src={asset('social-channels-posts.webp')} alt="微信视频号工厂与商务内容" loading="lazy" /><figcaption><span>WECHAT CHANNELS / BUSINESS</span><strong>工厂与商务场景</strong><p>覆盖供应商主题、客户来访、外贸出货与合作内容。</p></figcaption></figure>
+            <figure className="evidence-figure evidence-figure-portrait"><img src={asset('social-douyin-posts.webp')} alt="抖音产品与工厂内容" loading="lazy" /><figcaption><span>DOUYIN / PRODUCT &amp; FACTORY</span><strong>产品展示</strong><p>通过实拍短视频呈现产品外观、配色与使用细节。</p></figcaption></figure>
+            <figure className="evidence-figure evidence-figure-portrait"><img src={asset('social-facebook-content.webp')} alt="Facebook海外社媒内容" loading="lazy" /><figcaption><span>FACEBOOK / BRAND CONTENT</span><strong>品牌传播</strong><p>围绕企业形象、产品信息与海外客户需求组织内容。</p></figcaption></figure>
+            <figure className="evidence-figure evidence-figure-portrait"><img src={asset('social-channels-posts.webp')} alt="微信视频号工厂与商务内容" loading="lazy" /><figcaption><span>WECHAT CHANNELS / BUSINESS</span><strong>工厂与商务场景</strong><p>覆盖供应商主题、客户来访、外贸出货与合作内容。</p></figcaption></figure>
           </div>
         </section>
       </div>
@@ -531,19 +531,19 @@ function CaseEvidence({ project }: { project: Project }) {
           <div className="wechat-overview">
             <div className="wechat-copy">
               <div className="wechat-kpis"><div><strong>56</strong><span>总用户数</span></div><div><strong>12</strong><span>原创内容</span></div><div><strong>256</strong><span>最高单篇浏览</span></div></div>
-              <a className="inline-link" href="https://mp.weixin.qq.com/s/oBxcxEPEVAEmVSOseZjmgA" target="_blank" rel="noreferrer">打开代表文章 <ArrowUpRight size={15} /></a>
-              <small>代表文章：走进祺伟科技｜专注手机壳生产、批发与定制</small>
+              <a className="inline-link" href="https://mp.weixin.qq.com/s/oBxcxEPEVAEmVSOseZjmgA" target="_blank" rel="noreferrer">打开代表产品文章 <ArrowUpRight size={15} /></a>
+              <small>代表文章：iPhone Duo Series｜炫影散热壳</small>
             </div>
-            <figure className="evidence-figure"><img src={asset('wechat-backend-data.png')} alt="微信公众号后台文章数据截图" loading="lazy" /><figcaption><span>WECHAT ANALYTICS</span><p>公众号后台文章数据</p></figcaption></figure>
+            <figure className="evidence-figure"><img src={asset('wechat-backend-data.png')} alt="微信公众号后台文章数据" loading="lazy" /><figcaption><span>WECHAT ANALYTICS</span><p>公众号后台文章数据</p></figcaption></figure>
           </div>
         </section>
         <section>
-          <div className="evidence-heading"><span className="case-kicker">02 / ARTICLE PERFORMANCE</span><h3>文章内容表现</h3><p>按发布列表中可辨识的 14 条记录统计，突出代表文章与后台数据。</p></div>
-          <div className="wechat-stats"><div><strong>1,122</strong><span>14 条记录总浏览量</span></div><div><strong>80.1</strong><span>单篇平均浏览量</span></div><div><strong>60.5</strong><span>单篇浏览量中位数</span></div><div><strong>256</strong><span>最高单篇浏览量</span></div></div>
+          <div className="evidence-heading"><span className="case-kicker">02 / ARTICLE PERFORMANCE</span><h3>文章内容表现</h3><p>结合已发布文章与后台数据，呈现内容表现。</p></div>
+          <div className="wechat-stats"><div><strong>1,122</strong><span>14 篇文章总浏览量</span></div><div><strong>80.1</strong><span>单篇平均浏览量</span></div><div><strong>60.5</strong><span>单篇浏览量中位数</span></div><div><strong>256</strong><span>最高单篇浏览量</span></div></div>
           <div className="wechat-content">
-            <div className="wechat-list"><h4>代表文章浏览量</h4>{wechatArticles.map((item) => <div className="wechat-row" key={item.date}><span>{item.date}</span><strong>{item.title}</strong><b>{item.views}</b></div>)}<a className="inline-link" href="https://mp.weixin.qq.com/s/oBxcxEPEVAEmVSOseZjmgA" target="_blank" rel="noreferrer">查看原文 <ArrowUpRight size={14} /></a></div>
+            <div className="wechat-list"><h4>文章浏览量记录</h4>{wechatArticles.map((item) => <div className="wechat-row" key={item.date}><span>{item.date}</span><strong>{item.title}</strong><b>{item.views}</b></div>)}<a className="inline-link" href="https://mp.weixin.qq.com/s/oBxcxEPEVAEmVSOseZjmgA" target="_blank" rel="noreferrer">查看原文 <ArrowUpRight size={14} /></a></div>
             <div className="evidence-grid">{['wechat-article-list-01.webp', 'wechat-article-detail.webp'].map((f) => (
-              <figure className="evidence-figure" key={f}><img src={asset(f)} alt="公众号文章截图" loading="lazy" /><figcaption><span>WECHAT ARTICLE EVIDENCE</span></figcaption></figure>
+              <figure className="evidence-figure evidence-figure-portrait" key={f}><img src={asset(f)} alt="公众号文章页面" loading="lazy" /><figcaption><span>WECHAT ARTICLE SAMPLE</span></figcaption></figure>
             ))}</div>
           </div>
         </section>
@@ -553,7 +553,7 @@ function CaseEvidence({ project }: { project: Project }) {
 
   if (project.gallery) {
     return <div className="evidence-grid">{project.gallery.map((item, i) => (
-      <figure className={`evidence-figure ${i === 0 ? 'is-lead' : ''}`} key={item.src}><img src={item.src} alt={item.label} loading="lazy" /><figcaption><span>{item.label}</span><p>{item.note}</p></figcaption></figure>
+      <figure className={`evidence-figure ${i === 0 ? 'is-lead' : 'evidence-figure-landscape'}`} key={item.src}><img src={item.src} alt={item.label} loading="lazy" /><figcaption><span>{item.label}</span><p>{item.note}</p></figcaption></figure>
     ))}</div>
   }
   return null
@@ -593,7 +593,7 @@ function CasePanel({ project, onClose }: { project: Project; onClose: () => void
 
         {project.files && (
           <section className="case-files">
-            <div className="case-files-heading"><span className="case-kicker">ORIGINAL WORK FILES / 原始资料</span><p>可直接打开或下载原始文件，查看完整页面与型号信息。</p></div>
+            <div className="case-files-heading"><span className="case-kicker">ORIGINAL WORK FILES / 原始资料</span><p>以下为英文报价与型号资料的节选文件，可打开查看整理方式。</p></div>
             <div className="case-file-grid">{project.files.map((file) => (
               <a className="case-file" href={file.href} key={file.href} target="_blank" rel="noreferrer">
                 <span className="case-file-type">{file.href.endsWith('.pptx') ? 'PPTX' : 'XLSX'}</span>
@@ -604,7 +604,7 @@ function CasePanel({ project, onClose }: { project: Project; onClose: () => void
           </section>
         )}
 
-        <section className="case-evidence"><span className="case-kicker">WORK EVIDENCE / 作品证据</span><CaseEvidence project={project} /></section>
+        <section className="case-evidence"><span className="case-kicker">WORK SAMPLES / 作品示例</span><CaseEvidence project={project} /></section>
 
         {project.url && <a className="case-visit" href={project.url} target="_blank" rel="noreferrer">VISIT LIVE WEBSITE <ArrowUpRight size={16} /></a>}
       </div>
@@ -644,7 +644,7 @@ function Work() {
             </article>
           ))}
         </div>
-        <div className="work-foot"><span>市场运营 · 内容营销 · 商务项目</span><a href="mailto:15938615608@163.com">联系我 <ArrowUpRight size={14} /></a></div>
+        <div className="work-foot"><span>市场运营 · 内容营销 · 商务项目</span><a href="mailto:13838616484@163.com">联系我 <ArrowUpRight size={14} /></a></div>
       </section>
       {selected && <CasePanel project={selected} onClose={() => setSelected(null)} />}
     </>
@@ -699,7 +699,7 @@ function Results() {
   return (
     <section className="results section-wrap" id="results">
       <SectionIndex no="04" label="数据成果" en="RESULTS" />
-      <div className="results-heading" data-reveal><h2>Numbers with<br /><em>context.</em></h2><p>只呈现已有真实依据的数据，每项标注统计口径。</p></div>
+      <div className="results-heading" data-reveal><h2>Numbers with<br /><em>context.</em></h2><p>数据来自账号后台与业务记录，统计口径随项标注。</p></div>
       <div className="results-grid">
         {results.map((r) => (
           <article className="result-card" key={r.en} data-reveal>
@@ -710,7 +710,7 @@ function Results() {
           </article>
         ))}
       </div>
-      <div className="results-note"><span>CES 2027</span><p>参与公司 CES 2027 国际消费电子展前期筹备，整理英文产品报价 PPT、22 条型号记录与海外客户沟通资料。<a href="#work">查看项目 <ArrowUpRight size={13} /></a></p></div>
+      <div className="results-note"><span>CES 2027</span><p>参与公司 CES 2027 国际消费电子展前期筹备，制作产品英文报价表、型号表与海外客户沟通资料。<a href="#work">查看项目 <ArrowUpRight size={13} /></a></p></div>
     </section>
   )
 }
@@ -726,7 +726,7 @@ function Contact() {
         <SectionIndex no="05" label="联系我" en="CONTACT" />
         <p className="contact-overline" data-reveal>OPEN TO MARKETING OPPORTUNITIES</p>
         <h2 data-reveal>Let's Work<br /><em>Together.</em></h2>
-        <a className="contact-email" href="mailto:15938615608@163.com" data-reveal>15938615608@163.com <ArrowUpRight size={24} /></a>
+        <a className="contact-email" href="mailto:13838616484@163.com" data-reveal>13838616484@163.com <ArrowUpRight size={24} /></a>
         <div className="contact-bottom">
           <div><Mark /><span>MARKETING OPERATIONS / OVERSEAS MARKETING / PROJECT COORDINATION</span></div>
           <div className="contact-details"><a href="tel:13838616484">+86 138 3861 6484</a><span>HANGZHOU, CHINA · 2026—27</span></div>

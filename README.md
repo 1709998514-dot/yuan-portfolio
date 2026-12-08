@@ -42,3 +42,11 @@ The CES registration letter belongs to the company representative, not the portf
 - The headline metrics now show RMB 3M+ in cumulative orders from newly developed customers, 35+ average new leads per month, six content platforms, and 56 WeChat Official Account users.
 - The single-video view-count ranking and low-signal view metric have been removed. Social media evidence now focuses on platform coverage, content formats, and account operations.
 - The outdated University Partnership Program is not included.
+
+## Asset integration (December 2026)
+
+- `vite.config.ts` uses a relative `base: './'` so every image, video, and download opens correctly whether the site is served from the domain root, a GitHub Pages subpath (`/yuan-portfolio/`), or any local preview folder. This is what previously left many image areas blank after download.
+- Added `src/vite-env.d.ts` so `import.meta.env.BASE_URL` type-checks and `npm run build` completes without errors.
+- The scrolling highlight strip now shows the three complete phone-case product visuals (blue, black, silver) instead of cropped website screenshots.
+- The social-media case study includes the Xiaohongshu vertical content screenshot; the WeChat case study now shows all four supplied article screenshots in a 2×2 grid.
+- Added a local SVG favicon so the browser no longer requests a missing `favicon.ico`.

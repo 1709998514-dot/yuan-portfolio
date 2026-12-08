@@ -638,7 +638,9 @@ img { display: block; max-width: 100%; }
 .evidence-figure { margin: 0; min-width: 0; border: 1px solid var(--line); background: var(--paper-2); }
 .evidence-figure.is-lead, .evidence-figure-wide { grid-column: 1 / -1; }
 .evidence-figure img { width: 100%; height: auto; max-height: 620px; object-fit: contain; object-position: top center; background: var(--paper); }
-.evidence-figure figcaption { padding: 12px 14px; display: flex; flex-direction: column; gap: 5px; }
+.evidence-figure-landscape img { aspect-ratio: 4 / 3; object-position: center; }
+.evidence-figure-portrait img { aspect-ratio: 3 / 4; object-position: top center; }
+.evidence-figure figcaption { min-height: 74px; padding: 12px 14px; display: flex; flex-direction: column; gap: 5px; }
 .evidence-figure figcaption span { font-size: 9px; letter-spacing: 0.14em; color: var(--clay); text-transform: uppercase; }
 .evidence-figure figcaption strong { font-size: 14px; font-weight: 600; }
 .evidence-figure figcaption p { font-size: 13px; line-height: 1.65; color: var(--ink-soft); margin: 0; }
